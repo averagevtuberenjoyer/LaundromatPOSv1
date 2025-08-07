@@ -1,0 +1,121 @@
+﻿@page
+@model LaundromatPOS.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container py-5">
+    <h2 class="text-primary mb-4"><i class="bi bi-bar-chart-line"></i> Dashboard Overview</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">📈 Sales Trend</h5>
+            <canvas id="salesChart" height="100"></canvas>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Revenue</h5>
+                    <h2 class="fw-bold">₱@Model.DashboardData.TotalSales.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-dark bg-warning h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Orders</h5>
+                    <h2 class="fw-bold">@Model.DashboardData.TotalTransactions</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Completed Orders</h5>
+                    <h2 class="fw-bold">@Model.DashboardData.TransactionsToday</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-clock-history"></i> Recent Transactions</h5>
+            <table class="table table-hover align-middle mt-3">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.DashboardData.RecentTransactions)
+                    {
+                        <tr>
+                            <td>@t.TransactionId</td>
+                            <td>@t.CustomerName</td>
+                            <td>@t.Service?.Name</td>
+                            <td>@t.DateCreated.ToString("MMM dd, yyyy")</td>
+                            <td><strong>₱@t.Total.ToString("N2")</strong></td>
+                            <td>
+                                @if (t.Status == "Completed")
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Completed</span>
+                                }
+                                else if (t.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending</span>
+                                }
+                                else if (t.Status == "Cancelled")
+                                {
+                                    <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Cancelled</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@t.Status</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a class="btn btn-outline-primary mt-3" asp-page="/Transactions/Index">
+                <i class="bi bi-box-arrow-up-right"></i> View All Transactions
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.DashboardData.DailySales.Select(x => x.Date))),
+                datasets: [{
+                    label: 'Total Sales (₱)',
+                    data: @Html.Raw(Json.Serialize(Model.DashboardData.DailySales.Select(x => x.Total))),
+                    borderColor: '#36a2eb',
+                    backgroundColor: 'rgba(54,162,235,0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}

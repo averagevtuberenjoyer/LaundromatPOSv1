@@ -1,0 +1,32 @@
+﻿@page
+@model LaundromatPOS.Pages.Services.ListModel
+@{
+    ViewData["Title"] = "Service List";
+}
+
+<h2>Service List</h2>
+
+<a asp-page="/Services/Create" class="btn btn-primary mb-2">Add New Service</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price Per Unit</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var service in Model.Services)
+        {
+            <tr>
+                <td>@service.Name</td>
+                <td>₱@service.PricePerUnit</td>
+                <td>
+                    <a asp-page="/Services/Edit" asp-route-id="@service.ServiceId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="/Services/Delete" asp-route-id="@service.ServiceId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

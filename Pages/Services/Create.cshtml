@@ -1,0 +1,24 @@
+﻿@page
+@model LaundromatPOS.Pages.Services.CreateModel
+@{
+    ViewData["Title"] = "Add New Service";
+}
+
+<h2>Add New Service</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Service.Name"></label>
+        <input asp-for="Service.Name" class="form-control" />
+        <span asp-validation-for="Service.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Service.PricePerUnit"></label>
+        <input asp-for="Service.PricePerUnit" class="form-control" />
+        <span asp-validation-for="Service.PricePerUnit" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="List" class="btn btn-secondary">Cancel</a>
+</form>

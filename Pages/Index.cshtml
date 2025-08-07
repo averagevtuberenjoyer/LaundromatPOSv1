@@ -1,0 +1,184 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Welcome to LaundromatPOS";
+}
+
+<!-- Hero Section -->
+<section class="text-center d-flex align-items-center justify-content-center" style="min-height: 100vh; background: url('/images/laundry-bg.jpg') center/cover no-repeat; position: relative;">
+    <img src="/images/woman.png" alt="Decorative" class="floating-image d-none d-md-block">
+    <div class="container text-white animate__animated animate__fadeInDown">
+    <div class="container text-white" style="backdrop-filter: blur(4px); background-color: rgba(0, 0, 0, 0.3); border-radius: 16px; padding: 3rem;">
+        <h1 class="display-2 fw-bold mb-3">Welcome to LaundromatPOS</h1>
+        <p class="lead fs-4 mb-4">Simplifying your laundry business operations with elegance and clarity.</p>
+        <a href="#about" class="btn btn-lg btn-light px-5">Learn More</a>
+   
+</section>
+
+
+
+<!-- About Us -->
+<section id="about" class="glass-section" style="background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(1px);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <img src="/images/about-laundry.jpg" alt="About us" class="img-fluid rounded shadow" />
+            </div>
+            <div class="col-md-6">
+                <h2>About Us</h2>
+                <p>We are dedicated to helping laundromat businesses streamline operations, manage orders, track sales, and deliver better customer service using our simple and powerful POS system.</p>
+                <p>With LaundromatPOS, you're not just keeping track of clothes—you’re growing a business.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Services -->
+<section id="services" class="glass-section" style="background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(1px);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Our Services</h2>
+            <p>What we offer for your laundry business.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/service11.jpg" class="card-img-top" alt="Machine Wash">
+                    <div class="card-body">
+                        <h5 class="card-title">Machine Wash</h5>
+                        <p class="card-text">Our state-of-the-art machine washing service guarantees your clothes are thoroughly cleaned and gently cared for. Enjoy fresh, spotless laundry with every visit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/service22.jpg" class="card-img-top" alt="Hand Wash">
+                    <div class="card-body">
+                        <h5 class="card-title">Hand Wash</h5>
+                        <p class="card-text">For delicate fabrics and special care items, our hand washing service offers a gentle touch. We meticulously wash each item by hand to ensure the utmost care and attention to detail.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/service33.jpg" class="card-img-top" alt="Dry Cleaning">
+                    <div class="card-body">
+                        <h5 class="card-title">Dry Cleaning</h5>
+                        <p class="card-text">Trust our expert dry cleaning service for your delicate and special garments. We ensure deep cleaning and careful handling to maintain the integrity and beauty of your clothes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/service44.jpg" class="card-img-top" alt="Steam Press">
+                    <div class="card-body">
+                        <h5 class="card-title">Steam Press / Ironning</h5>
+                        <p class="card-text">Achieve a polished look with our professional press and ironing service. Perfectly pressed clothes to keep you looking sharp and wrinkle-free for any occasion.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/service7.jpg" class="card-img-top" alt="Express Service">
+                    <div class="card-body">
+                        <h5 class="card-title">Express Service</h5>
+                        <p class="card-text">In a rush? Our express service offers quick turnaround times without compromising on quality. Get your laundry cleaned and ready in no time for your convenience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/service9.jpg" class="card-img-top" alt="Shoe Cleaning">
+                    <div class="card-body">
+                        <h5 class="card-title">Shoe Cleaning</h5>
+                        <p class="card-text">Restore the shine and freshness of your footwear with our comprehensive shoe cleaning service. From sneakers to leather shoes, we make sure your footwear looks as good as new.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ Section -->
+<section id="about" class="glass-section" style="background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(1px);">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2>FAQs</h2>
+            <p>Frequently Asked Questions</p>
+        </div>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="faq1-heading">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Do we offer same day service?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        Yes, As we call it express service with the same-day turnaround.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="faq2-heading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        Can you handle delicate and special items?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        Absolutely! Our hand washing and dry cleaning services are designed to cater to delicate and special care items. Each item is treated with the utmost care and attention.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="faq3-heading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        What detergents do you use?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        We use high-quality, eco-friendly detergents and fabric softeners to ensure your clothes are cleaned effectively while being gentle on the fabric and the environment.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Get in Touch -->
+<section id="about" class="glass-section" style="background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(1px);">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2>Get in Touch</h2>
+            <p>Visit us or drop a message!</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.7393829999224!2d120.98201731431786!3d14.599512989799122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397ca3b2f2a54b1%3A0x22b0e9a2b8aa3bd!2sManila%2C%20Philippines!5e0!3m2!1sen!2sph!4v1619472447255!5m2!1sen!2sph"
+                            style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-3 mt-5">
+    &copy; 2025 LaundromatPOS | <a class="text-info text-decoration-none" asp-page="/Privacy">Privacy</a>
+</footer>

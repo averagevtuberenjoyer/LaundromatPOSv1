@@ -1,0 +1,30 @@
+﻿@page "{id:int}"
+@model EditModel
+@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<h2>Edit Order Status</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Transaction.TransactionId" />
+
+    <div>
+        <label>Customer:</label>
+        <input asp-for="Transaction.CustomerName" disabled />
+    </div>
+    <div>
+        <label>Service:</label>
+        <input value="@Model.Transaction.Service.Name" disabled />
+    </div>
+    <div>
+        <label>Status:</label>
+        <select asp-for="Transaction.Status">
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Completed</option>
+        </select>
+    </div>
+    <button type="submit">Update</button>
+    <a asp-page="List">Cancel</a>
+</form>

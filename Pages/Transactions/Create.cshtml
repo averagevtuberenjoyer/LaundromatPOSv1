@@ -1,0 +1,131 @@
+﻿@page
+@model CreateModel
+@{
+    ViewData["Title"] = "New Transaction";
+}
+
+<h2>New Transaction</h2>
+
+<form method="post" id="transactionForm">
+    <div>
+        <label>Customer Name</label>
+        <input asp-for="Transaction.CustomerName" required />
+    </div>
+
+    <div>
+        <label>Phone Number</label>
+        <input asp-for="Transaction.PhoneNumber" required />
+    </div>
+
+    <div>
+        <label>Service</label>
+        <select id="serviceSelect" name="Transaction.ServiceId" class="form-control" required>
+            <option value="">-- Select Service --</option>
+            @foreach (var item in Model.ServiceList)
+            {
+                var service = Model.Services.FirstOrDefault(s => s.ServiceId.ToString() == item.Value);
+                var price = service?.PricePerUnit ?? 0;
+                <option value="@item.Value" data-price="@price">@item.Text</option>
+            }
+        </select>
+
+        <small id="serviceWarning" class="text-danger d-none">Please select a service.</small>
+    </div>
+
+    <div class="mb-3">
+        <label for="quantityInput">Quantity - kg</label>
+        <div class="input-group">
+            <input id="quantityInput" asp-for="Transaction.Quantity" type="number" min="1" required class="form-control" />
+            <span class="input-group-text">kg</span>
+        </div>
+        <span asp-validation-for="Transaction.Quantity" class="text-danger"></span>
+    </div>
+
+    <small id="quantityWarning" class="text-danger d-none">Please enter a valid quantity.</small>
+
+
+    <div class="mt-2">
+        <label for="totalAmount">Total</label>
+        <div class="input-group">
+            <span class="input-group-text">₱</span>
+            <input id="totalAmount" name="Transaction.Total" class="form-control" readonly />
+        </div>
+    </div>
+
+    <div>
+        <label>Status</label>
+        <select asp-for="Transaction.Status">
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Completed</option>
+        </select>
+    </div>
+
+    <!-- Save Button -->
+    <button type="submit" id="submitButton" class="btn btn-primary mt-3" disabled>Save</button>
+</form>
+
+@section Scripts {
+    <script>
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('en-PH', {
+                style: 'currency',
+                currency: 'PHP'
+            }).format(value || 0);
+        }
+
+        function updateFormState() {
+            const serviceSelect = document.getElementById("serviceSelect");
+            const quantityInput = document.getElementById("quantityInput");
+            const totalInput = document.getElementById("totalAmount");
+            const submitButton = document.getElementById("submitButton");
+
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const price = parseFloat(selectedOption.getAttribute("data-price")) || 0;
+            const quantity = parseFloat(quantityInput.value) || 0;
+
+            const isServiceValid = !!selectedOption.value;
+            const isQuantityValid = quantity > 0;
+
+            const total = price * quantity;
+            totalInput.value = formatCurrency(total);
+
+            document.getElementById("serviceWarning").classList.toggle("d-none", isServiceValid);
+            document.getElementById("quantityWarning")?.classList.toggle("d-none", isQuantityValid);
+
+            submitButton.disabled = !(isServiceValid && isQuantityValid);
+        }
+
+        function validateFormOnSubmit(e) {
+            const serviceSelect = document.getElementById("serviceSelect");
+            const quantityInput = document.getElementById("quantityInput");
+
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const quantity = parseInt(quantityInput.value);
+
+            let valid = true;
+
+            if (!selectedOption.value) {
+                document.getElementById("serviceWarning").classList.remove("d-none");
+                valid = false;
+            }
+
+            if (isNaN(quantity) || quantity <= 0) {
+                document.getElementById("quantityWarning")?.classList.remove("d-none");
+                valid = false;
+            }
+
+            if (!valid) {
+                e.preventDefault();
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("serviceSelect").addEventListener("change", updateFormState);
+            document.getElementById("quantityInput").addEventListener("input", updateFormState);
+            document.getElementById("transactionForm").addEventListener("submit", validateFormOnSubmit);
+            updateFormState(); // Run initial calculation
+        });
+    </script>
+}
+
